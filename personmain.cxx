@@ -16,6 +16,11 @@ inline double BMI(const double weight, const double height) {
 	return (weight / (height * height)) * 703.0;
 }
 
+// Function pointer for height comparison
+bool heightCompare(const Person& p, double height) {
+	return p.getHeight() >= height;
+}
+
 int main(int argc, char *argv[]) {
     std::vector<Person> plist;
     Person p;
@@ -60,12 +65,12 @@ int main(int argc, char *argv[]) {
 	for (auto it = plist.begin(); it != plist.end(); ++it) {
 		double personBMI = BMI(it->getWeight(), it->getHeight());
 		
-		// Find the appropriate BMI category
-		if (personBMI < 18.5) {
+		// Find the appropriate BMI category using BMICategory thresholds
+		if (personBMI < BMICategory[0].first) {
 			bmiCounts["Underweight"]++;
-		} else if (personBMI < 25.0) {
+		} else if (personBMI <= BMICategory[1].first) {
 			bmiCounts["Normal weight"]++;
-		} else if (personBMI < 30.0) {
+		} else if (personBMI <= BMICategory[2].first) {
 			bmiCounts["Overweight"]++;
 		} else {
 			bmiCounts["Obesity"]++;
@@ -96,14 +101,11 @@ int main(int argc, char *argv[]) {
 		cout << *it << endl;
 	}
 	
-	// 3. Find first person >= targetHeight using FUNCTION POINTER, also uses lambda and iterator
-	bool (*heightCompare)(const Person&, double) = [](const Person& p, double height) -> bool {
-		return p.getHeight() >= height;
-	};
-	
+	// 3. Find first person >= targetHeight using FUNCTION POINTER and iterator
+	bool (*heightComparePtr)(const Person&, double) = heightCompare;
 	auto heightIt = plist.begin();
 	while (heightIt != plist.end()) {
-		if (heightCompare(*heightIt, targetHeight)) {
+		if (heightComparePtr(*heightIt, targetHeight)) {
 			break;
 		}
 		++heightIt;
@@ -157,9 +159,9 @@ int main(int argc, char *argv[]) {
 		++bmiIt;
 	}
 	
-	cout << "\n=== First person at or more than BMI " << targetBMI << " ===" << endl;
+	cout << "\n=== First person at or more than BMI " << fixed << setprecision(2) << targetBMI << " ===" << endl;
 	if (bmiIt != plist.end()) {
-		cout << *bmiIt << " (BMI: " << BMI(bmiIt->getWeight(), bmiIt->getHeight()) << ")" << endl;
+		cout << *bmiIt << " (BMI: " << fixed << setprecision(2) << BMI(bmiIt->getWeight(), bmiIt->getHeight()) << ")" << endl;
 	} else {
 		cout << "Not found" << endl;
 	}
