@@ -1,5 +1,5 @@
 /*
- * Sam Reiter <sreiter@scu.edu>
+ * Sin-Yaw Wang <swang24@scu.edu>
  */
 #include <iostream>
 #include <iomanip>
@@ -34,17 +34,17 @@ int main(int argc, char *argv[]) {
 
 	/*
 	 * Students to do:
-	 * 1. Compute percentage of people within each BMI range. (DONE)
-	 * 2. Sort the records by gender then by last name. (DONE)
-	 * 3. Find the first person at or more than the target height (DONE)
-	 * 4. Find the person at or just more than the target weight and of the target gender (DONE)
-	 * 5. Find the first person at or more than the target BMI. (DONE)
+	 * 1. Compute percentage of people within each BMI range.
+	 * 2. Sort the records by gender then by last name.
+	 * 3. Find the first person at or more than the target height
+	 * 4. Find the person at or just more than the target weight and of the target gender
+	 * 5. Find the first person at or more than the target BMI.
 	 *
-	 * For 1, use "std::map" to collect the count. YES
-	 * For 2 to 5, make use of the C++ "iterator" feature. YES
+	 * For 1, use "std::map" to collect the count.
+	 * For 2 to 5, make use of the C++ "iterator" feature.
 	 *
 	 * For the above, must use each of the below at least once.
-	 * Function pointer, lambda function, and functor (DONE)
+	 * Function pointer, lambda function, and functor
 	 */
 
 	// 1. Count BMI ranges and compute percentages using std::map
@@ -60,15 +60,12 @@ int main(int argc, char *argv[]) {
 	for (auto it = plist.begin(); it != plist.end(); ++it) {
 		double personBMI = BMI(it->getWeight(), it->getHeight());
 		
-		// Find the appropriate BMI category
-		if (personBMI < 18.5) {
-			bmiCounts["Underweight"]++;
-		} else if (personBMI < 25.0) {
-			bmiCounts["Normal weight"]++;
-		} else if (personBMI < 30.0) {
-			bmiCounts["Overweight"]++;
-		} else {
-			bmiCounts["Obesity"]++;
+		// Find the appropriate BMI category using the values from BMICategory array. (provided)
+		for (const auto& category : BMICategory) {
+			if (personBMI <= category.first) {
+				bmiCounts[category.second]++;
+				break;
+			}
 		}
 	}
 	
